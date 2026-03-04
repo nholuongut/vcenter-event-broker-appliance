@@ -1,0 +1,42 @@
+#@ load("@ytt:overlay", "overlay")
+#@ load("@ytt:data", "data")
+
+#@ load("@ytt:json", "json")
+#@ webhookUsername = json.decode(data.values.config)["ESCAPED_WEBHOOK_USERNAME"]
+#@ webhookPassword = json.decode(data.values.config)["ESCAPED_WEBHOOK_PASSWORD"]
+#@ routerName = "vmware-event-router-config-knative-" + data.values.eventProvider
+
+apiVersion: event-router.vmware.com/v1alpha1
+eventProcessor:
+  name: veba-knative
+  type: knative
+  knative:
+    insecureSSL: false
+    encoding: binary
+    destination:
+      ref:
+        apiVersion: eventing.knative.dev/v1
+        kind: Broker
+        name: default
+        namespace: vmware-functions
+eventProvider:
+  name: veba-webhook-01
+  type: webhook
+  webhook:
+    bindAddress: 0.0.0.0:8080
+    path: /webhook
+    #@ if webhookUsername != "" and webhookPassword != "":
+    auth:
+      type: basic_auth
+      basicAuth:
+        username: #@ webhookUsername
+        password: #@ webhookPassword
+    #@ end
+kind: RouterConfig
+metadata:
+  name: #@ routerName
+metricsProvider:
+  default:
+    bindAddress: 0.0.0.0:8082
+  name: veba-metrics
+  type: default

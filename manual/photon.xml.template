@@ -1,0 +1,185 @@
+    <ProductSection ovf:required="true">
+    <Info>Information about the installed software</Info>
+      <Product>VMware Event Broker Appliance</Product>
+      <Vendor>VMware</Vendor>
+      <Version>{{VERSION}}</Version>
+      <ProductUrl>https://github.com/vmware-samples/vcenter-event-broker-appliance</ProductUrl>
+      <VendorUrl>https://www.vmware.com/</VendorUrl>
+      <Category>Networking</Category>
+        <Property ovf:key="guestinfo.hostname" ovf:type="string" ovf:userConfigurable="true">
+            <Label>Hostname</Label>
+            <Description>Hostname (FQDN) of system</Description>
+        </Property>
+        <Property ovf:key="guestinfo.ipaddress" ovf:type="string" ovf:userConfigurable="true">
+            <Label>IP Address</Label>
+            <Description>IP Address of the system</Description>
+        </Property>
+        <Property ovf:key="guestinfo.netmask" ovf:qualifiers="ValueMap{&quot;32 (255.255.255.255)&quot;, &quot;31 (255.255.255.254)&quot;, &quot;30 (255.255.255.252)&quot;, &quot;29 (255.255.255.248)&quot;, &quot;28 (255.255.255.240)&quot;, &quot;27 (255.255.255.224)&quot;, &quot;26 (255.255.255.192)&quot;, &quot;25 (255.255.255.128)&quot;, &quot;24 (255.255.255.0)&quot;, &quot;23 (255.255.254.0)&quot;, &quot;22 (255.255.252.0)&quot;, &quot;21 (255.255.248.0)&quot;, &quot;20 (255.255.240.0)&quot;, &quot;19 (255.255.224.0)&quot;, &quot;18 (255.255.192.0)&quot;, &quot;17 (255.255.128.0)&quot;, &quot;16 (255.255.0.0)&quot;, &quot;15 (255.254.0.0)&quot;, &quot;14 (255.252.0.0)&quot;, &quot;13 (255.248.0.0)&quot;, &quot;12 (255.240.0.0)&quot;, &quot;11 (255.224.0.0)&quot;, &quot;10 (255.192.0.0)&quot;, &quot;9 (255.128.0.0)&quot;, &quot;8 (255.0.0.0)&quot;, &quot;7 (254.0.0.0)&quot;, &quot;6 (252.0.0.0)&quot;, &quot;5 (248.0.0.0)&quot;, &quot;4 (240.0.0.0)&quot;, &quot;3 (224.0.0.0)&quot;, &quot;2 (192.0.0.0)&quot;, &quot;1 (128.0.0.0)&quot;, &quot;0 (0.0.0.0)&quot;}" ovf:type="string" ovf:userConfigurable="true">
+            <Label>Network Prefix</Label>
+            <Description>Network Prefix</Description>
+        </Property>
+        <Property ovf:key="guestinfo.gateway" ovf:type="string" ovf:userConfigurable="true">
+            <Label>Gateway</Label>
+            <Description>Gateway of the system</Description>
+        </Property>
+        <Property ovf:key="guestinfo.dns" ovf:type="string" ovf:userConfigurable="true">
+            <Label>DNS</Label>
+            <Description>DNS Servers (space separated)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.domain" ovf:type="string" ovf:userConfigurable="true">
+            <Label>DNS Domain</Label>
+            <Description>DNS Domain</Description>
+        </Property>
+        <Property ovf:key="guestinfo.ntp" ovf:type="string" ovf:userConfigurable="true">
+            <Label>NTP</Label>
+            <Description>NTP Servers (space separated)</Description>
+        </Property>
+      <Category>Proxy Settings (optional)</Category>
+        <Property ovf:key="guestinfo.http_proxy" ovf:type="string" ovf:userConfigurable="true">
+            <Label>HTTP Proxy</Label>
+            <Description>Enter HTTP Proxy URL followed by the port. Example: http://proxy.provider.com:3128</Description>
+        </Property>
+        <Property ovf:key="guestinfo.https_proxy" ovf:type="string" ovf:userConfigurable="true">
+            <Label>HTTPS Proxy</Label>
+            <Description>Enter HTTPS Proxy URL followed by the port. Example: https://proxy.provider.com:3128</Description>
+        </Property>
+        <Property ovf:key="guestinfo.proxy_username" ovf:type="string" ovf:userConfigurable="true">
+            <Label>Proxy Username (optional)</Label>
+            <Description>Username for the Proxy Server</Description>
+        </Property>
+        <Property ovf:key="guestinfo.proxy_password" ovf:password="true" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Proxy Password (optional)</Label>
+            <Description>Password for the Proxy User</Description>
+        </Property>
+        <Property ovf:key="guestinfo.no_proxy" ovf:type="string" ovf:userConfigurable="true">
+            <Label>No Proxy</Label>
+            <Description>No Proxy for e.g. your internal domain suffix. Adding the appliance IP address is recommended. Comma separated (localhost, 127.0.0.1, domain.local)</Description>
+        </Property>
+      <Category>Credentials</Category>
+        <Property ovf:key="guestinfo.root_password" ovf:password="true" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Root Password</Label>
+            <Description>Password to login in as root. Please use a secure password</Description>
+        </Property>
+        <Property ovf:key="guestinfo.enable_ssh" ovf:type="boolean" ovf:userConfigurable="true" ovf:value="false">
+            <Label>Enable SSH</Label>
+            <Description>Automatically start SSH daemon</Description>
+        </Property>
+        <Property ovf:key="guestinfo.endpoint_username" ovf:type="string" ovf:userConfigurable="true" ovf:value="admin">
+            <Label>Endpoint Username</Label>
+            <Description>Username to login to VEBA endpoints (e.g. /bootstrap, /events, /top, etc.)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.endpoint_password" ovf:password="true" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Endpoint Password</Label>
+            <Description>Password to login to VEBA endpoints (e.g. /bootstrap, /events, /top, etc.). Please use a secure password</Description>
+        </Property>
+     <Category>vSphere</Category>
+        <Property ovf:key="guestinfo.vcenter_server" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>vCenter Server</Label>
+            <Description>IP Address or Hostname of vCenter Server</Description>
+        </Property>
+        <Property ovf:key="guestinfo.vcenter_username" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>vCenter Username</Label>
+            <Description>Username to login to vCenter Server</Description>
+        </Property>
+        <Property ovf:key="guestinfo.vcenter_password" ovf:password="true" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>vCenter Password</Label>
+            <Description>Password to login to vCenter Server</Description>
+        </Property>
+        <Property ovf:key="guestinfo.vcenter_veba_ui_username" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>vCenter Username to register VEBA UI</Label>
+            <Description>Username to register VMware Event Broker UI to vCenter Server for Knative Processor (optional)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.vcenter_veba_ui_password" ovf:password="true" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>vCenter Password to register VEBA UI</Label>
+            <Description>Password to register VMware Event Broker UI to vCenter Server for Knative Processor (optional)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.vcenter_disable_tls_verification" ovf:type="boolean" ovf:userConfigurable="true" ovf:value="false">
+            <Label>Disable vCenter Server TLS Verification</Label>
+            <Description>Disable TLS Verification for vCenter Server (required for self-sign certificate)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.vcenter_checkpoint_age" ovf:type="string" ovf:userConfigurable="true" ovf:value="300">
+            <Label>vCenter Checkpointing Age</Label>
+            <Description>Maximum allowed age (seconds) for replaying events determined by last successful event in checkpoint (default 300s)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.vcenter_checkpoint_period" ovf:type="string" ovf:userConfigurable="true" ovf:value="10">
+            <Label>vCenter Checkpointing Period</Label>
+            <Description>Period (seconds) between saving checkpoints (default 10s)</Description>
+        </Property>
+     <Category>Horizon</Category>
+        <Property ovf:key="guestinfo.horizon" ovf:type="boolean" ovf:userConfigurable="true" ovf:value="false">
+            <Label>Enable Horizon Event Provider</Label>
+            <Description>Enable Horizon Event Provider</Description>
+        </Property>
+        <Property ovf:key="guestinfo.horizon_server" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Horizon Server</Label>
+            <Description>IP Address or Hostname of Horizon Server</Description>
+        </Property>
+        <Property ovf:key="guestinfo.horizon_domain" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Horizon Domain Name</Label>
+            <Description>Active Directory Domain the username to login to the Horizon Server belongs to (e.g. corp)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.horizon_username" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Horizon Username</Label>
+            <Description>Username to login to Horizon Server (UPN-style not allowed)</Description>
+        </Property>
+        <Property ovf:key="guestinfo.horizon_password" ovf:password="true" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Horizon Password</Label>
+            <Description>Password to login to Horizon Server</Description>
+        </Property>
+        <Property ovf:key="guestinfo.horizon_disable_tls_verification" ovf:type="boolean" ovf:userConfigurable="true" ovf:value="false">
+            <Label>Disable Horizon Server TLS Verification</Label>
+            <Description>Disable TLS Verification for Horizon Server (required for self-sign certificate)</Description>
+        </Property>
+      <Category>Webhook</Category>
+        <Property ovf:key="guestinfo.webhook" ovf:type="boolean" ovf:userConfigurable="true" ovf:value="false">
+            <Label>Enable Webhook Event Provider</Label>
+            <Description>Enable Webhook Event Provider</Description>
+        </Property>
+        <Property ovf:key="guestinfo.webhook_username" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Basic Auth Username (Optional)</Label>
+            <Description>Username to login to webhook endpoint</Description>
+        </Property>
+        <Property ovf:key="guestinfo.webhook_password" ovf:password="true" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Basic Auth Password (Optional)</Label>
+            <Description>Password to login to webhook endpoint</Description>
+        </Property>
+      <Category>Custom TLS Certificate Configuration</Category>
+        <Property ovf:key="guestinfo.custom_tls_private_key" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Custom VMware Event Broker Appliance TLS Certificate Private Key (Base64)</Label>
+            <Description>Base64 encoded custom TLS certificate (.PEM) for the VMware Event Broker Appliance</Description>
+        </Property>
+        <Property ovf:key="guestinfo.custom_tls_ca_cert" ovf:type="string" ovf:userConfigurable="true" ovf:value="">
+            <Label>Custom VMware Event Broker Appliance TLS Certificate Authority Certificate (Base64)</Label>
+            <Description>Base64 encoded custom TLS certificate (.CER) for the VMware Event Broker Appliance</Description>
+        </Property>
+      <Category>Syslog Server Configuration</Category>
+        <Property ovf:key="guestinfo.syslog_server_hostname" ovf:type="string" ovf:userConfigurable="true">
+            <Label>Hostname or IP Address</Label>
+            <Description>Specify the Hostname (FQDN) or IP Address of the Syslog Server</Description>
+        </Property>
+        <Property ovf:key="guestinfo.syslog_server_port" ovf:type="string" ovf:userConfigurable="true" ovf:value="514">
+            <Label>Port</Label>
+            <Description>Syslog Server Port</Description>
+        </Property>
+        <Property ovf:key="guestinfo.syslog_server_protocol" ovf:qualifiers="ValueMap{&quot;TCP&quot;,&quot;TLS&quot;,&quot;UDP&quot;}" ovf:userConfigurable="true" ovf:type="string" ovf:value="TCP">
+            <Label>Protocol</Label>
+            <Description>Choose the Transport Protocol</Description>
+        </Property>
+        <Property ovf:key="guestinfo.syslog_server_format" ovf:qualifiers="ValueMap{&quot;RFC5424&quot;,&quot;RFC3164&quot;}" ovf:userConfigurable="true" ovf:type="string" ovf:value="RFC5424">
+            <Label>Format</Label>
+            <Description>Choose the Syslog Protocol Format</Description>
+        </Property>
+      <Category>zAdvanced</Category>
+        <Property ovf:key="guestinfo.debug" ovf:type="boolean" ovf:userConfigurable="true" ovf:value="false">
+            <Label>Debugging</Label>
+            <Description>Enable Debugging</Description>
+        </Property>
+        <Property ovf:key="guestinfo.tanzu_sources_debug" ovf:type="boolean" ovf:userConfigurable="true" ovf:value="false">
+            <Label>Tanzu Sources for Knative Debugging</Label>
+            <Description>Enable Debugging for Tanzu Sources for Knative</Description>
+        </Property>
+        <Property ovf:key="guestinfo.pod_network_cidr" ovf:type="string" ovf:userConfigurable="true" ovf:value="10.10.0.0/16">
+            <Label>POD CIDR Network</Label>
+            <Description>Customize POD CIDR Network (Default 10.10.0.0/16)</Description>
+        </Property>
+    </ProductSection>
